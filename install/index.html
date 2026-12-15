@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Moonreef on your TV</title>
+<meta name="description" content="Install Moonreef on Android TV or Google TV in about five minutes, and make it your Home screen.">
+<meta name="theme-color" content="#030d18">
+<link rel="icon" href="/icon.png">
+<link rel="canonical" href="https://moonreef.app/install">
+<link rel="stylesheet" href="/s.css">
+</head>
+<body>
+<nav class="solid"><div class="wrap"><a class="logo" href="/"><img src="/icon.png" alt="" width="30" height="30">Moonreef</a><div class="links"><a href="#check">Your TV</a><a href="#downloader">Install</a><a href="#first">First run</a><a href="#home">Home screen</a><a class="btn sm" href="https://moonreef.gumroad.com/l/moonreef">Get it free</a></div></div></nav>
+<main class="doc">
+<span class="eyebrow">Install guide</span>
+<h1>Install Moonreef on your TV</h1>
+<p>Moonreef isn't in the Play Store or the Amazon Appstore yet, so you install it from a file (an APK). It takes about five minutes.</p>
+
+<h2 id="check">Will it work on my TV?</h2>
+<ul>
+<li><b>Google TV and Android TV</b>, Android 9 or newer: yes. That covers TVs, sticks and boxes.</li>
+<li><b>Fire TV with Fire OS 7 or newer</b>: it should install, but the Home button keeps opening Amazon's home screen.</li>
+<li><b>Fire TV with Vega OS</b>: no. These models, such as the Fire TV Stick 4K Select and the 2026 Fire TV Stick HD, can't run Android apps. To check, open Settings › My Fire TV › About: a version that starts with 1 or 2 is Vega OS.</li>
+<li><b>Samsung, LG and Roku TVs</b>: no, unless you plug in a Google TV stick or box.</li>
+</ul>
+<p class="note">Only install Moonreef from moonreef.app or your own Gumroad download. Copies from other sites may have been changed.</p>
+
+<h2 id="downloader">Way 1: Downloader (no computer)</h2>
+<ol>
+<li>On the TV, install <b>Downloader</b> by AFTVnews from the Play Store or Amazon Appstore.</li>
+<li>Allow it to install apps:
+ <ul>
+ <li><b>Google TV and Android TV:</b> Settings › Apps › Security &amp; restrictions › Unknown sources › turn on <b>Downloader</b>. On some TVs, Security &amp; restrictions is under Privacy or Device Preferences.</li>
+ <li><b>Fire TV:</b> Settings › My Fire TV › Developer options › Install unknown apps › turn on <b>Downloader</b>. If Developer options is missing, open About and press OK on the device name 7 times.</li>
+ </ul></li>
+<li>Open Downloader, type <code>moonreef.app/tv</code> and press <b>Go</b>. The download starts by itself.</li>
+<li>When it ends, press <b>Install</b>, then <b>Open</b>.</li>
+<li>Back in Downloader, press <b>Delete</b> to remove the file. Moonreef stays installed.</li>
+</ol>
+
+<h2 id="usb">Way 2: USB stick</h2>
+<ol>
+<li>On a computer, <a href="https://github.com/moonreef-app/moonreef/releases/latest/download/Moonreef.apk">download Moonreef.apk</a> and copy it to a USB stick formatted as FAT32 or exFAT.</li>
+<li>On the TV, install a file manager that can open APK files, such as <b>X-plore</b>.</li>
+<li>Allow that file manager to install apps, as in Way 1, step 2.</li>
+<li>Plug in the stick, open the file manager, choose the APK and press <b>Install</b>.</li>
+</ol>
+
+<h2 id="adb">Way 3: adb (if you already use it)</h2>
+<p>Connect as in <a href="#home">the Home screen steps</a> below, then run <code>adb install Moonreef.apk</code>.</p>
+
+<h2 id="first">The first five minutes</h2>
+<ol>
+<li>Open Moonreef. You'll see a moonlit reef and one card, <b>Add movies and shows</b>.</li>
+<li>Press it and scan the code with your phone, on the same Wi-Fi as the TV. Enter your licence key from Gumroad.</li>
+<li>Add a free <b>TMDB</b> key. It brings the movies, shows, pictures and search. The page links to where you get it. The other keys are optional and can wait.</li>
+<li>In Settings (the ⚙ next to the clock), check <b>Country</b> and choose your <b>Streaming subscriptions</b>.</li>
+<li>To make the Home button open Moonreef, read the next part.</li>
+</ol>
+<div class="box"><b>Use your own Wi-Fi for this.</b> Never a hotel's or a shared one. The phone page isn't encrypted, so someone else on the network could read what you type. It only runs while that screen is open on the TV.</div>
+
+<h2 id="home">Make Moonreef your Home screen</h2>
+<p>You can use Moonreef like any other app. These steps make the Home button open it too, and every step can be undone. <b>Start on the TV: Moonreef › Settings › Home screen.</b> It checks your TV and shows the way that fits, with the exact commands for your model.</p>
+
+<h3>If your TV lets you choose</h3>
+<p>Press <b>Choose home screen</b>, then pick <b>Moonreef</b>. That's all. To undo, open the same list and pick the TV's own home screen.</p>
+
+<h3>If your TV always opens its own home screen</h3>
+<p>Most Google TVs do this. You need a computer once, on the same Wi-Fi as the TV.</p>
+<ol>
+<li><b>Turn on debugging.</b> On the TV: Settings › System › About, then press OK on "Android TV OS build" 7 times. Go back to System › Developer options and turn on <b>USB debugging</b> or <b>Network debugging</b>. Names differ a little between makers.</li>
+<li><b>Get adb</b> on the computer: download Google's <a href="https://developer.android.com/tools/releases/platform-tools">Platform-Tools</a>, unzip it, and open a terminal in that folder. On Windows PowerShell and on a Mac, type <code>./adb</code> instead of <code>adb</code>.</li>
+<li><b>Connect.</b> Use the address shown on Moonreef's Home screen page, for example:
+<pre><code>adb connect 192.168.1.50:5555</code></pre>
+Say yes on the TV when it asks. If the connection is refused and your TV has <b>Wireless debugging</b>, open it, choose <b>Pair device with pairing code</b>, and run <code>adb pair</code> with the address and code shown there. Then run <code>adb connect</code> with the address on the main Wireless debugging page.</li>
+<li><b>Turn off the TV's own home screen.</b> Run the commands Moonreef shows. On most Google TVs they are:
+<pre><code>adb shell pm disable-user --user 0 com.google.android.tungsten.setupwraith
+adb shell pm disable-user --user 0 com.google.android.apps.tv.launcherx</code></pre>
+The first is Google's setup app, which can otherwise turn the old home screen back on. Nothing is deleted.</li>
+<li><b>Press Home.</b> Moonreef opens. Turn debugging off again in Developer options.</li>
+</ol>
+
+<h3>What changes</h3>
+<ul>
+<li>The TV maker's home screen and its quick settings panel are gone until you undo this. Android's settings are under Moonreef › Settings › Android settings.</li>
+<li>Some buttons on the remote, such as Netflix or YouTube, may stop working, because the old home screen handled them.</li>
+<li>A system update may turn the old home screen back on. Run step 4 again if it does.</li>
+</ul>
+
+<h3 id="undo">Undo</h3>
+<div class="box"><b>Do this before you uninstall Moonreef.</b> Otherwise the TV has no home screen until you run these commands.</div>
+<p>Turn debugging on and connect as above, then:</p>
+<pre><code>adb shell pm enable com.google.android.apps.tv.launcherx
+adb shell pm enable com.google.android.tungsten.setupwraith</code></pre>
+<p>Press Home. If you had other commands in step 4, use the same names here; Moonreef › Settings › Home screen lists them.</p>
+<p><b>Already uninstalled Moonreef and the screen is black?</b> The commands still work if debugging was left on. If it wasn't, install nothing and delete nothing: reset the TV from its recovery menu (the maker's support page says how). That brings the old home screen back, but erases the TV's apps and sign-ins.</p>
+
+<h3>Fire TV</h3>
+<p>Amazon doesn't let another app take over the Home button. Open Moonreef from your apps.</p>
+
+<h2 id="update">Updating</h2>
+<p>Moonreef tells you when a new version is out. Install it the same way, over the old one. Don't uninstall first: that erases your profiles, lists and keys. Your version is in Settings › About and credits.</p>
+
+<h2 id="uninstall">Uninstalling</h2>
+<p>If Moonreef is your home screen, <a href="#undo">bring back the TV's own one first</a>. Then uninstall it like any other app.</p>
+
+<h2 id="help">If something goes wrong</h2>
+<table>
+<tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>"Not allowed to install unknown apps"</td><td>Allow Downloader or your file manager, as in Way 1, step 2.</td></tr>
+<tr><td>Downloader isn't in the list</td><td>Open Downloader once and look again. If it's still missing, restart the TV.</td></tr>
+<tr><td>Play Protect warns about an unknown developer</td><td>Moonreef isn't from a store, so a warning can appear. If the file came from moonreef.app, look for <b>More details</b> › <b>Install anyway</b>.</td></tr>
+<tr><td>"There was a problem parsing the package" or "App not installed"</td><td>Usually an incomplete download, a full TV, or Android older than 9. Free some space and download it again.</td></tr>
+<tr><td>"App not installed" while updating</td><td>The file isn't signed like the one you have. Make sure it came from moonreef.app. Don't uninstall to get around it.</td></tr>
+<tr><td>Moonreef isn't on the TV's home screen</td><td>Look under Apps › See all, or Settings › Apps.</td></tr>
+<tr><td>It stutters</td><td>Settings › Slow-TV mode › On.</td></tr>
+<tr><td>A key is refused</td><td>Copy it again in full. OMDb keys work only after you open the link in their email.</td></tr>
+</table>
+<p>Still stuck? <a href="https://github.com/moonreef-app/moonreef/issues/new/choose">Report a problem</a> or write to <a href="mailto:hello@moonreef.app">hello@moonreef.app</a>.</p>
+</main>
+<footer><div class="wrap"><p><a href="/">Home</a><a href="/privacy">Privacy</a><a href="https://github.com/moonreef-app/moonreef">GitHub</a></p></div></footer>
+</body>
+</html>

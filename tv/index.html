@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Moonreef for your TV</title>
+<meta name="description" content="Download the Moonreef APK for Android TV and Google TV.">
+<meta name="theme-color" content="#030d18">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/s.css">
+<script>
+// On a TV (Android without "Mobile"), e.g. in Downloader: start the download right away.
+var APK="https://github.com/moonreef-app/moonreef/releases/latest/download/Moonreef.apk",u=navigator.userAgent;
+if(/Android/i.test(u)&&!/Mobile/i.test(u)&&location.hash!="#stay")location.replace(APK);
+</script>
+<style>
+.tvbox{max-width:760px;margin:0 auto;padding:120px 24px 80px;text-align:center}
+.tvbox h1{font-size:clamp(38px,6vw,64px);line-height:1.05;margin:0 0 16px}
+.tvbox .big{font-size:22px;color:#c7d8ea;margin:0 0 34px}
+.addr{display:inline-block;font:700 clamp(30px,6vw,52px)/1 ui-monospace,monospace;color:var(--glow);background:rgba(127,227,255,.08);border:1px solid rgba(127,227,255,.35);border-radius:18px;padding:20px 30px;margin:6px 0 34px;letter-spacing:1px}
+.tvbox ol{text-align:left;max-width:560px;margin:0 auto 34px;color:#c7d8ea;font-size:18px}
+.tvbox li{margin:10px 0}
+</style>
+</head>
+<body>
+<nav class="solid"><div class="wrap"><a class="logo" href="/"><img src="/icon.png" alt="" width="30" height="30">Moonreef</a><div class="links"><a href="/install">Install guide</a></div></div></nav>
+<main class="tvbox">
+  <h1>Moonreef for your TV</h1>
+  <p class="big">On your TV, open the free <b>Downloader</b> app and type:</p>
+  <div class="addr">moonreef.app/tv</div>
+  <ol>
+    <li>Press <b>Go</b>. The download starts by itself.</li>
+    <li>Press <b>Install</b>, then <b>Open</b>.</li>
+    <li>Back in Downloader, press <b>Delete</b> to remove the file. Moonreef stays installed.</li>
+  </ol>
+  <p><a class="btn" href="https://github.com/moonreef-app/moonreef/releases/latest/download/Moonreef.apk">Download Moonreef.apk</a></p>
+  <p style="color:var(--dim);margin-top:26px">First time with Downloader? It needs permission to install apps. <a href="/install">The install guide</a> shows how, plus the USB stick and adb ways.<br>You'll need your licence key from Gumroad. <a href="https://moonreef.gumroad.com/l/moonreef">Get one free</a>.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://moonreef.app/sitemap.xml
