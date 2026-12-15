@@ -57,8 +57,12 @@ footer p{max-width:760px}
 
 .real{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:34px}
 .real figure{margin:0;padding:8px;border-radius:18px;overflow:hidden}
-.real img{width:100%;display:block;border-radius:12px;aspect-ratio:16/9;object-fit:cover}
+.real img{width:100%;display:block;border-radius:12px;aspect-ratio:1400/860;object-fit:cover}
 .real figcaption{font-size:.92rem;opacity:.85;padding:10px 6px 4px}
 @media(max-width:760px){.real{grid-template-columns:1fr}}
 .love{display:block;margin-top:8px;color:#9fe6ff;font-style:normal;font-size:.95em}
 .love-note{max-width:560px;margin:18px auto 0;color:#cfe3f3;font-size:16px;line-height:1.55}
+.real figure.more{display:none}.real.all figure.more{display:block;animation:fadeUp .6s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+#realmore{margin-top:30px;cursor:pointer;font:inherit;font-size:17px;padding:14px 30px;border-radius:999px;border:1px solid rgba(160,220,255,.45);background:rgba(10,30,50,.55);color:#dff3ff}
+#realmore:hover{background:rgba(40,90,130,.6)}
