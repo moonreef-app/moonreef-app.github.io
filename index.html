@@ -3,20 +3,201 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moonreef — a calm Home screen for Android TV</title>
-<meta name="description" content="A calm, beautiful Home screen for Android TV and Google TV. Free beta.">
+<title>Moonreef — a calm, beautiful Home screen for Android TV</title>
+<meta name="description" content="A calm, beautiful Home screen for Android TV and Google TV. Rows that turn into little worlds. Free beta for the first 1,000.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Moonreef">
 <meta property="og:title" content="Moonreef — a calm Home screen for Android TV">
-<meta property="og:description" content="A calm, beautiful Home screen for Android TV and Google TV. Free beta for the first 1,000.">
+<meta property="og:description" content="Rows that turn into little worlds. Free beta for the first 1,000.">
 <meta property="og:url" content="https://moonreef.app/">
 <meta property="og:image" content="https://moonreef.app/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://moonreef.app/og.jpg">
-<meta http-equiv="refresh" content="0; url=https://moonreef.gumroad.com/l/moonreef">
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#06182b;color:#cfe6ff;font:18px system-ui,sans-serif}a{color:#fff}</style>
+<meta name="theme-color" content="#04121f">
+<style>
+:root{--bg:#04121f;--ink:#e8f3ff;--dim:#9db4c9;--glow:#7fe3ff;--card:#0a2236;--line:#16344d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--glow)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;background:linear-gradient(135deg,#7fe3ff,#5b8cff);color:#04121f;font-weight:700;text-decoration:none;padding:15px 30px;border-radius:999px;font-size:18px;box-shadow:0 8px 30px rgba(127,227,255,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(127,227,255,.5)}
+.ghost{color:var(--ink);text-decoration:none;margin-left:18px;opacity:.85}
+nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
+nav b{font-size:20px;letter-spacing:.5px}
+nav a{color:var(--ink);text-decoration:none;margin-left:22px;font-size:15px;opacity:.8}
+/* hero */
+.hero{position:relative;min-height:min(100vh,860px);display:flex;align-items:center;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+.hero video.on{opacity:1}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,18,31,.85) 0%,transparent 22%),linear-gradient(90deg,rgba(4,18,31,.95) 0%,rgba(4,18,31,.75) 45%,rgba(4,18,31,.1) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(44px,7vw,88px);line-height:1.02;margin:0 0 18px;letter-spacing:-1.5px;max-width:720px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#7fe3ff,#c9a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:21px;color:#cfe1f2;max-width:560px;margin:0 0 30px}
+.badge{display:inline-block;border:1px solid rgba(127,227,255,.4);color:var(--glow);border-radius:999px;padding:5px 14px;font-size:14px;margin-bottom:22px;background:rgba(4,18,31,.5)}
+.now{position:absolute;right:28px;bottom:28px;z-index:2;font-size:14px;color:#cfe1f2;background:rgba(4,18,31,.6);padding:6px 14px;border-radius:999px}
+/* sections */
+section{padding:90px 0}
+h2{font-size:clamp(32px,4.4vw,50px);line-height:1.1;margin:0 0 14px;letter-spacing:-.8px}
+.lead{color:var(--dim);font-size:19px;max-width:700px;margin:0 0 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px;grid-auto-flow:dense}
+#rows{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:#2b5f86}
+.card video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.card div{padding:14px 18px 18px}
+.card b{display:block;font-size:18px}
+.card span{color:var(--dim);font-size:15px}
+.big{grid-column:span 2}
+@media (max-width:760px){.big{grid-column:span 1}.ghost{display:block;margin:16px 0 0}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-bottom:60px}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+.split img,.split video{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+.docks{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.docks figure{margin:0}.docks video{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.docks figcaption{color:var(--dim);font-size:15px;margin-top:6px}
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.feat b{display:block;font-size:19px;margin-bottom:6px}
+.feat span{color:var(--dim)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 22px 70px;position:relative}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#7fe3ff,#5b8cff);color:#04121f;font-weight:800;display:grid;place-items:center}
+.cta{text-align:center;padding:110px 0;background:radial-gradient(ellipse at center,#0d3350 0%,var(--bg) 70%)}
+.cta h2{margin-bottom:10px}
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim);font-size:14px}
+footer a{color:var(--dim)}
+.tmdb{display:flex;gap:14px;align-items:center;margin-top:14px}
+</style>
 </head>
-<body><p>Taking you to <a href="https://moonreef.gumroad.com/l/moonreef">Moonreef on Gumroad</a>…</p></body>
+<body>
+
+<nav><b>Moonreef</b><span><a href="#worlds">Worlds</a><a href="#yours">Make it yours</a><a href="#get">Get it</a></span></nav>
+
+<header class="hero">
+  <video id="h1" muted playsinline preload="auto" poster="v/convoy.jpg"></video>
+  <video id="h2" muted playsinline preload="auto"></video>
+  <div class="wrap">
+    <span class="badge">Free beta · first 1,000 people</span>
+    <h1>Your TV, but <em>calm and beautiful.</em></h1>
+    <p>Moonreef is a new Home screen for Android TV and Google TV. Your streaming apps up front, rows picked from what you already pay for, and rows that turn into little worlds when you stop to look.</p>
+    <a class="btn" href="https://moonreef.gumroad.com/l/moonreef">Get Moonreef free</a>
+    <a class="ghost" href="#worlds">See it move ↓</a>
+  </div>
+  <div class="now" id="now">Fern Valley</div>
+</header>
+
+<section id="worlds">
+  <div class="wrap">
+    <h2>Rest on a row for five seconds.</h2>
+    <p class="lead">It opens into a world built around your titles. Every visit mixes them differently, so Home never looks the same twice. These are real recordings from a TV.</p>
+    <div class="grid" id="pages"></div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Even the rows move.</h2>
+    <p class="lead">Calm looks for everyday rows, and a showpiece every few rows: kaleidoscopes, fireflies, cherry blossom, moon phases, foil collector cards.</p>
+    <div class="grid" id="rows"></div>
+  </div>
+</section>
+
+<section id="yours">
+  <div class="wrap">
+    <h2>Make it yours.</h2>
+    <p class="lead">Every person in the house gets their own profile, their own rows and their own look.</p>
+    <div class="split">
+      <img src="v/profiles.jpg" alt="Who's watching? profile picker" loading="lazy">
+      <div><h3 style="font-size:26px;margin:0 0 8px">Profiles for everyone</h3><p style="color:var(--dim)">Each profile learns what that person likes and builds its own endless rows. Pick an animal or letters, lock a profile with a PIN, and turn on Kids for kid-rated titles only.</p></div>
+    </div>
+    <div class="split">
+      <div><h3 style="font-size:26px;margin:0 0 8px">Ten ways to light up a tile</h3><p style="color:var(--dim)">Glow, neon, lift and tilt, ripple, spotlight, sparkle and more. Each profile picks its own, with a live preview as you choose.</p></div>
+      <video src="v/highlight.mp4" muted loop playsinline autoplay></video>
+    </div>
+    <h3 style="font-size:26px;margin:20px 0 6px">Dock tiles in different materials</h3>
+    <p style="color:var(--dim);margin:0 0 18px">Flat, 3D box, glossy car paint, soft clay or sand.</p>
+    <div class="docks">
+      <figure><video data-src="v/dock_box.mp4" muted loop playsinline></video><figcaption>3D box</figcaption></figure>
+      <figure><video data-src="v/dock_paint.mp4" muted loop playsinline></video><figcaption>Car paint</figcaption></figure>
+      <figure><video data-src="v/dock_clay.mp4" muted loop playsinline></video><figcaption>Clay</figcaption></figure>
+      <figure><video data-src="v/dock_sand.mp4" muted loop playsinline></video><figcaption>Sand</figcaption></figure>
+    </div>
+    <div class="split" style="margin-top:60px">
+      <img src="v/home.jpg" alt="Moonreef Home with a kelp forest wallpaper" loading="lazy">
+      <div><h3 style="font-size:26px;margin:0 0 8px">A new ocean every day</h3><p style="color:var(--dim)">A moonlit reef with drifting jellies, plus hand-picked underwater wallpapers that change each day and slowly drift: kelp forests, whales, glowing waves.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Everything you need, nothing you don't.</h2>
+    <p class="lead">&nbsp;</p>
+    <div class="feats">
+      <div class="feat"><b>Your apps, front and centre</b><span>Netflix, Prime Video, JioHotstar, YouTube, Apple TV: whatever you pay for sits in the dock.</span></div>
+      <div class="feat"><b>Rows from your apps</b><span>Top 10s, new arrivals, moods and genres, filtered to what streams on your apps in your country.</span></div>
+      <div class="feat"><b>One click to play</b><span>Choose a title and Moonreef opens it in the app where it streams.</span></div>
+      <div class="feat"><b>Slow-TV mode</b><span>Plain rows and a still background for older or slower TVs. Turns on by itself if your TV struggles.</span></div>
+      <div class="feat"><b>No ads</b><span>Moonreef uses free keys that you create yourself, and they stay on your TV.</span></div>
+      <div class="feat"><b>Made for the remote</b><span>Everything works with the arrow keys and OK. Set it up by scanning a code with your phone.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="get">
+  <div class="wrap">
+    <h2>Get Moonreef free.</h2>
+    <p class="lead" style="margin:0 auto 34px">Free for the first 1,000 people during the beta.</p>
+    <ol class="steps" style="text-align:left">
+      <li>Get it on Gumroad (enter 0). Your receipt has your licence key.</li>
+      <li>Install it with <a href="https://github.com/moonreef-app/moonreef/blob/main/docs/install.md">Downloader, a USB stick or adb</a>.</li>
+      <li>Make it your <a href="https://github.com/moonreef-app/moonreef/blob/main/docs/home-screen.md">Home screen</a>, scan the code with your phone, done.</li>
+    </ol>
+    <a class="btn" href="https://moonreef.gumroad.com/l/moonreef">Get Moonreef free</a>
+    <p style="color:var(--dim);font-size:15px;margin-top:22px">Android TV or Google TV, Android 9 or newer.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a href="https://github.com/moonreef-app/moonreef">GitHub</a> · <a href="https://github.com/moonreef-app/moonreef/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/moonreef-app/moonreef/issues/new/choose">Report a problem</a> · <a href="mailto:hello@moonreef.app">hello@moonreef.app</a>
+    <p>This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming app names, logos and title artwork belong to their owners. Moonreef is not affiliated with any of them.</p>
+  </div>
+</footer>
+
+<script>
+const PAGES=[
+ ["convoy","Fern Valley","A helicopter carries each title in over the jungle gate.",1],
+ ["deep","Deep-sea descent","Every title takes you deeper, past glowing jellies.",1],
+ ["rex","Storm paddock","Something big is out there in the rain."],
+ ["mist","Misty valley","Each title burns as a paper lantern over the river."],
+ ["storm","Above the storm","Fly from cloud to cloud over the thunderheads."],
+ ["hall","Hall of giants","Your titles hang in a grand museum hall."],
+ ["jungle","Jungle giants","Walk the trail past posters in the vines."],
+ ["galaxy","Taste galaxy","The closer a title sits, the more you'll like it."],
+ ["deep2","Sunlit shallows","The same dive, starting in bright water."],
+ ["pond","Under the waves","Posters drift down through the light."],
+ ["subway","Subway map","Ride a line through a genre; every stop is a title."],
+ ["milky","Milky Way","A film for tonight under turning stars."],
+ ["nebula","The nebula","Fly star to star through glowing gas."],
+ ["mixer","Mixing desk","Slide the faders and the mix of titles changes."]];
+const ROWS=[["kaleido","Kaleidoscope"],["fireflies","Fireflies"],["blossom","Cherry blossom"],["dandelion","Dandelion wish"],["lunar","A film for every night"],["foil","Collector's edition"],["mosaic","Photomosaic"],["novel","Shelf of stories"]];
+const card=(id,t,s,big)=>`<div class="card${big?' big':''}"><video data-src="v/${id}.mp4" poster="v/${id}.jpg" muted loop playsinline preload="none"></video><div><b>${t}</b>${s?`<span>${s}</span>`:''}</div></div>`;
+document.getElementById('pages').innerHTML=PAGES.map(p=>card(...p)).join('');
+document.getElementById('rows').innerHTML=ROWS.map(r=>card(r[0],r[1])).join('');
+// play only what's on screen
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px'});
+document.querySelectorAll('video[data-src]').forEach(v=>io.observe(v));
+// hero: crossfade through the worlds
+const H=["convoy","deep","rex","mist","storm","galaxy","hall"],N={convoy:"Fern Valley",deep:"Deep-sea descent",rex:"Storm paddock",mist:"Misty valley",storm:"Above the storm",galaxy:"Taste galaxy",hall:"Hall of giants"};
+const a=document.getElementById('h1'),b=document.getElementById('h2'),now=document.getElementById('now');let i=0,cur=a,nxt=b;
+function show(){cur.src='v/'+H[i]+'.mp4';cur.play().catch(()=>{});cur.classList.add('on');now.textContent=N[H[i]];nxt.src='v/'+H[(i+1)%H.length]+'.mp4';nxt.load()}
+show();setInterval(()=>{i=(i+1)%H.length;nxt.currentTime=0;nxt.play().catch(()=>{});nxt.classList.add('on');cur.classList.remove('on');now.textContent=N[H[i]];[cur,nxt]=[nxt,cur];setTimeout(()=>{nxt.src='v/'+H[(i+1)%H.length]+'.mp4';nxt.load()},1300)},8000);
+</script>
+</body>
 </html>
