@@ -195,7 +195,7 @@ footer{background:rgba(2,11,21,.85);border-top:1px solid rgba(150,210,255,.1)}
 
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#"><img src="icon.png" alt="" width="30" height="30">Moonreef</a>
-  <div class="links"><a href="#ads">No ads</a><a href="#worlds">Worlds</a><a href="#rows">Rows</a><a href="#yours">Make it yours</a><a href="#faq">FAQ</a><a class="btn sm" href="#get">Get it free</a></div>
+  <div class="links"><a href="#worlds">Worlds</a><a href="#ads">No ads</a><a href="#rows">Rows</a><a href="#yours">Make it yours</a><a href="#faq">FAQ</a><a class="btn sm" href="#get">Get it free</a></div>
 </div></nav>
 
 <header class="hero" data-bg="wall_10" data-depth="0" data-zone="Surface">
@@ -220,7 +220,18 @@ footer{background:rgba(2,11,21,.85);border-top:1px solid rgba(150,210,255,.1)}
   </div></div>
 </div>
 
-<section id="real" data-bg="wall_11" data-depth="25" data-zone="Sunlight zone">
+<section id="worlds" data-bg="wall_8" data-depth="25" data-zone="Sunlight zone">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Worlds</span>
+      <h2>Rest on a row for <em>five seconds.</em></h2>
+      <p class="lead">It opens into a world built from your own titles. Every visit mixes them differently, so Home never looks the same twice.</p>
+    </div>
+    <div class="player reveal" id="pw"></div>
+  </div>
+</section>
+
+<section id="real" data-bg="wall_11" data-depth="32" data-zone="Sunlight zone">
   <div class="wrap">
     <div class="center reveal">
       <span class="eyebrow">Not a mock-up</span>
@@ -270,16 +281,6 @@ footer{background:rgba(2,11,21,.85);border-top:1px solid rgba(150,210,255,.1)}
   </div>
 </section>
 
-<section id="worlds" data-bg="wall_8" data-depth="120" data-zone="Twilight zone">
-  <div class="wrap">
-    <div class="reveal">
-      <span class="eyebrow">Worlds</span>
-      <h2>Rest on a row for <em>five seconds.</em></h2>
-      <p class="lead">It opens into a world built from your own titles. Every visit mixes them differently, so Home never looks the same twice.</p>
-    </div>
-    <div class="player reveal" id="pw"></div>
-  </div>
-</section>
 
 <section id="rows" data-bg="wall_3" data-depth="260" data-zone="Twilight zone">
   <div class="wrap">
@@ -382,19 +383,19 @@ footer{background:rgba(2,11,21,.85);border-top:1px solid rgba(150,210,255,.1)}
 <script>
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const PAGES=[
- ["convoy","Fern Valley","A helicopter carries each title in over the jungle gate."],
- ["deep","Deep-sea descent","Every title takes you deeper, past glowing jellies."],
- ["deep2","Sunlit shallows","Dive from the sunlit zone past jellies and coral; every title is a little deeper."],
  ["rex","Storm paddock","Something big is out there in the rain."],
  ["mist","Misty valley","Each title burns as a paper lantern over the river."],
- ["storm","Above the storm","Fly from cloud to cloud over the thunderheads."],
+ ["convoy","Fern Valley","A helicopter carries each title in over the jungle gate."],
  ["hall","Hall of giants","Your titles hang in a grand museum hall."],
- ["jungle","Jungle giants","Walk the trail past posters in the vines."],
  ["galaxy","Taste galaxy","The closer a title sits, the more you'll like it."],
- ["pond","Under the waves","Posters drift down through the light."],
- ["subway","Subway map","Ride a line through a genre; every stop is a title."],
+ ["deep2","Sunlit shallows","Dive from the sunlit zone past jellies and coral; every title is a little deeper."],
+ ["storm","Above the storm","Fly from cloud to cloud over the thunderheads."],
  ["milky","Milky Way","A film for tonight under turning stars."],
+ ["jungle","Jungle giants","Walk the trail past posters in the vines."],
+ ["deep","Deep-sea descent","Every title takes you deeper, past glowing jellies."],
+ ["pond","Under the waves","Posters drift down through the light."],
  ["nebula","The nebula","Fly star to star through glowing gas."],
+ ["subway","Subway map","Ride a line through a genre; every stop is a title."],
  ["mixer","Mixing desk","Slide the faders and the mix of titles changes."]];
 const ROWS=[
  ["r_coverflow","Cover flow","Posters tilt away on both sides of the one you're on."],
