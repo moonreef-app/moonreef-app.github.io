@@ -66,3 +66,5 @@ footer p{max-width:760px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 #realmore{margin-top:30px;cursor:pointer;font:inherit;font-size:17px;padding:14px 30px;border-radius:999px;border:1px solid rgba(160,220,255,.45);background:rgba(10,30,50,.55);color:#dff3ff}
 #realmore:hover{background:rgba(40,90,130,.6)}
+.wide{padding:10px;border-radius:22px}
+.wide video{width:100%;display:block;border-radius:14px;aspect-ratio:1100/250;background:#000}
