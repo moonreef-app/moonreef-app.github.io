@@ -3,5 +3,8 @@
 <url><loc>https://moonreef.app/</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>1.0</priority>
 <video:video><video:thumbnail_loc>https://moonreef.app/v/tour.jpg</video:thumbnail_loc><video:title>Moonreef tour: an ad-free Android TV Home screen, recorded on a real TV</video:title><video:description>Home, the app dock, rows from your streaming apps, a row opening into a full-screen world, row looks, and back Home. About 1.5 minutes.</video:description><video:content_loc>https://moonreef.app/v/tour.mp4</video:content_loc></video:video></url>
 <url><loc>https://moonreef.app/install</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://moonreef.app/guides/remove-ads-google-tv</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://moonreef.app/guides/change-home-screen-google-tv</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://moonreef.app/guides/</loc><lastmod>2026-12-16</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://moonreef.app/privacy</loc><lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>

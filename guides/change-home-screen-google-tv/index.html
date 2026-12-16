@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to change the Home screen (launcher) on Google TV and Chromecast</title>
+<meta name="description" content="Set a different Home screen launcher on Google TV, Chromecast with Google TV, Google TV Streamer and Android TV, including models that always open their own, and how to undo it.">
+<meta name="theme-color" content="#030d18">
+<link rel="icon" href="/icon.png">
+<link rel="canonical" href="https://moonreef.app/guides/change-home-screen-google-tv">
+<link rel="stylesheet" href="/s.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Moonreef">
+<meta property="og:title" content="How to change the Home screen (launcher) on Google TV and Chromecast">
+<meta property="og:description" content="Set a different Home screen launcher on Google TV, Chromecast with Google TV, Google TV Streamer and Android TV, including models that always open their own, and how to undo it.">
+<meta property="og:url" content="https://moonreef.app/guides/change-home-screen-google-tv">
+<meta property="og:image" content="https://moonreef.app/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to change the Home screen (launcher) on Google TV and Chromecast","description":"Set a different Home screen launcher on Google TV, Chromecast with Google TV, Google TV Streamer and Android TV, including models that always open their own, and how to undo it.","url":"https://moonreef.app/guides/change-home-screen-google-tv","image":"https://moonreef.app/og.jpg","datePublished":"2026-12-16","dateModified":"2026-12-16","author":{"@type":"Organization","name":"Moonreef","url":"https://moonreef.app/"},"publisher":{"@type":"Organization","name":"Moonreef","logo":{"@type":"ImageObject","url":"https://moonreef.app/icon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moonreef","item":"https://moonreef.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://moonreef.app/guides/"},{"@type":"ListItem","position":3,"name":"How to change the Home screen (launcher) on Google TV and Chromecast","item":"https://moonreef.app/guides/change-home-screen-google-tv"}]}]}</script>
+</head>
+<body>
+<nav class="solid"><div class="wrap"><a class="logo" href="/"><img src="/icon.png" alt="" width="30" height="30">Moonreef</a><div class="links"><a href="/guides/">Guides</a><a href="/install">Install</a><a class="btn sm" href="/#get">Get it free</a></div></div></nav>
+<main class="doc">
+<span class="eyebrow">Guide · Updated December 2026</span>
+<h1>How to change the Home screen on Google TV and Chromecast</h1>
+<p>Android lets phones pick any Home screen app. On TVs it depends on the model: some let you choose, but most Google TVs, including the Chromecast with Google TV and the Google TV Streamer, always go back to Google's own. Here's how to tell which kind you have, and how to switch either way. These steps work with any launcher; the examples use <a href="/">Moonreef</a>.</p>
+
+<h2 id="first">First: install the new Home screen</h2>
+<p>Install the launcher like any app. Some are in the Play Store. Moonreef installs from a file in about five minutes: in the free Downloader app, type <code>moonreef.app/tv</code> (full steps in the <a href="/install">install guide</a>).</p>
+
+<h2 id="choose">If your TV lets you choose</h2>
+<ol>
+<li>Press <b>Home</b> on the remote right after installing. If a list asks which app to use, pick the new launcher and choose <b>Always</b>.</li>
+<li>Or look in <b>Settings › Apps › Default apps › Home app</b> (on some models <b>Settings › Device preferences › Home screen</b>).</li>
+</ol>
+<p>To undo, pick the TV's own Home screen in the same place.</p>
+
+<h2 id="adb">If your TV always opens its own Home screen</h2>
+<p>Most Google TVs do. You switch the built-in Home screen off once from a computer, with Google's free adb tool. It takes about ten minutes, and it's fully reversible.</p>
+<ol>
+<li><b>Turn on debugging on the TV.</b> Settings › System › About, press OK on <b>Android TV OS build</b> seven times. Then Settings › System › Developer options › turn on <b>USB debugging</b> or <b>Network debugging</b>.</li>
+<li><b>Get adb on a computer</b> on the same Wi-Fi: download Google's <a href="https://developer.android.com/tools/releases/platform-tools">Platform-Tools</a>, unzip it, and open a terminal in that folder (type <code>./adb</code> on a Mac or in PowerShell).</li>
+<li><b>Connect</b> with the TV's IP address (Settings › Network): <pre><code>adb connect 192.168.1.50:5555</code></pre> Accept the prompt on the TV.</li>
+<li><b>Switch off Google's Home screen and setup app</b> (the setup app can otherwise switch the old Home back on): <pre><code>adb shell pm disable-user --user 0 com.google.android.tungsten.setupwraith
+adb shell pm disable-user --user 0 com.google.android.apps.tv.launcherx</code></pre></li>
+<li><b>Press Home.</b> Your new launcher opens. Turn debugging off again.</li>
+</ol>
+<p>Moonreef does the checking for you: <b>Moonreef › Settings › Home screen</b> shows which kind your TV is and the exact commands for your model.</p>
+
+<h2 id="undo">How to undo it</h2>
+<pre><code>adb shell pm enable com.google.android.apps.tv.launcherx
+adb shell pm enable com.google.android.tungsten.setupwraith</code></pre>
+<p>Press Home and Google's screen is back. A factory reset also restores it.</p>
+
+<h2 id="changes">What changes</h2>
+<ul>
+<li>The old Home screen and its quick settings panel are gone; Android's settings are still reachable (Moonreef has a shortcut under Settings › Android settings).</li>
+<li>Some remote buttons, such as the Netflix or YouTube key, may stop working because the old Home screen handled them.</li>
+<li>A system update can switch the old Home screen back on. Run step 4 again if it does.</li>
+</ul>
+
+<h2 id="why">Why change it?</h2>
+<p>Mostly to get rid of the <a href="/guides/remove-ads-google-tv">ads and sponsored rows</a>, to put the apps you pay for first, or because an older TV feels slow with Google's screen. <a href="/">Moonreef</a> is built for exactly that: your apps, rows only from what you pay for, rows that open into little worlds, and no ads, account or tracking.</p>
+</main>
+<footer><div class="wrap"><p><a href="/">Home</a><a href="/guides/">Guides</a><a href="/install">Install guide</a><a href="/privacy">Privacy</a><a href="https://github.com/moonreef-app/moonreef">GitHub</a></p></div></footer>
+</body>
+</html>
