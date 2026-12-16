@@ -310,7 +310,7 @@ h1,h2{text-wrap:balance}
     <div class="reveal">
       <span class="eyebrow">Rows</span>
       <h2>Even the rows <em>move.</em></h2>
-      <p class="lead">Calm looks for everyday rows, and a showpiece every few rows: a subway map, a taste galaxy, cover flow, Top 10, a bookshelf, a timeline, fireflies, cherry blossom, moon phases. Thirty of them, recorded on the TV:</p>
+      <p class="lead">Calm looks for everyday rows, and a showpiece every few rows: a subway map, a taste galaxy, cover flow, Top 10, a bookshelf, a timeline, fireflies, cherry blossom, moon phases. Thirty of them, from the real app:</p>
     </div>
     <div class="player reveal" id="pr"></div>
   </div>
@@ -487,7 +487,7 @@ const vid=()=>{const v=document.createElement('video');v.muted=true;v.playsInlin
 let focusPlayer=null;
 const VM=matchMedia('(max-width:760px)').matches?'v/m/':'v/'; // phones get the 640 px copies (about a quarter of the size)
 function player(el,list){
-  el.innerHTML=`<div><div class="tv"><div class="bezel"><div class="screen"><div class="tag">Recorded on a TV</div></div></div></div><div class="info"><div><b></b><span></span></div><div class="keys"><button aria-label="Previous">◀</button><button aria-label="Next">▶</button></div></div><p class="hint">Use <kbd>◀</kbd> <kbd>▶</kbd> on your keyboard, like a TV remote.</p></div><div class="picks glass"></div>`;
+  el.innerHTML=`<div><div class="tv"><div class="bezel"><div class="screen"><div class="tag">Real app · 60 fps</div></div></div></div><div class="info"><div><b></b><span></span></div><div class="keys"><button aria-label="Previous">◀</button><button aria-label="Next">▶</button></div></div><p class="hint">Use <kbd>◀</kbd> <kbd>▶</kbd> on your keyboard, like a TV remote.</p></div><div class="picks glass"></div>`;
   const screen=el.querySelector('.screen'),picks=el.querySelector('.picks'),ib=el.querySelector('.info b'),is=el.querySelector('.info span');
   const a=vid(),b=vid();screen.prepend(a,b);let cur=a,nxt=b,i=-1,live=false;
   const still=k=>{screen.style.background='#000 center/cover url(t/'+list[k][0]+'.jpg)'};still(0); // the picker's thumbnail shows at once, so a slow connection never sees a black screen
