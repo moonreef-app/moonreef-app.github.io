@@ -193,6 +193,9 @@ footer{background:rgba(2,11,21,.85);border-top:1px solid rgba(150,210,255,.1)}
 h1,h2{text-wrap:balance}
 .stats span{line-height:1.3;display:block;margin-top:6px}
 @media (max-width:760px){section{padding:60px 0}.split{margin-bottom:48px}.picks{align-items:flex-start}.pick{width:140px}.stats div{padding:24px 12px}}
+.playtour{position:absolute;left:3%;top:5%;z-index:3;border:1px solid rgba(255,255,255,.35);background:rgba(2,11,21,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;padding:12px 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.playtour:hover{background:rgba(2,11,21,.8)}
+@media (max-width:760px){.playtour{font-size:12px;padding:8px 12px}}
 </style>
 </head>
 <body>
@@ -218,8 +221,9 @@ h1,h2{text-wrap:balance}
 
 <div class="stage" id="tour" data-bg="wall_10" data-depth="12" data-zone="Surface">
   <div class="bigtv" id="bigtv">
-    <div class="bezel"><div class="screen"><video id="tourv" data-src="v/tour.mp4" poster="v/tour.jpg" muted loop playsinline preload="none"></video></div></div>
-    <div class="cap"><span class="rec">Recorded on a real TV</span><span><b>Home</b> → the dock → your rows → rest on one and it opens into a world → row looks → back Home · 1½ min</span></div>
+    <div class="bezel"><div class="screen"><video id="tourv" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Moonreef Home screen"></video><button class="playtour" id="playtour" type="button">&#9654;&ensp;Watch the tour &middot; 1&frac12; min</button></div></div>
+    <script>/* a different Home on every visit: 15 real captures, turtle first */(function(){var n=15,k=+(localStorage.getItem('hero')||0)%n;try{localStorage.setItem('hero',(k+1)%n)}catch(e){}var m=matchMedia('(max-width:760px)').matches?'v/m/':'v/',v=document.getElementById('tourv');v.poster=m+'home/'+(k+1)+'.jpg';document.getElementById('playtour').onclick=function(){v.src=m+'tour.mp4';v.controls=false;v.play();this.remove()}})()</script>
+    <div class="cap"><span class="rec">The real app · a different ocean each visit</span><span>Tour, recorded on a real TV: <b>Home</b> → the dock → your rows → rest on one and it opens into a world → row looks → back Home · 1½ min</span></div>
   </div>
   <div class="wrap"><div class="stats glass reveal">
     <div><b data-n="0">0</b><span>ads, ever</span></div>
