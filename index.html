@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>/* clips and pictures come from the pages.dev address: on the free plan Cloudflare routes India via Europe for moonreef.app (~160 KB/s) but pages.dev via Mumbai (2-6 MB/s) */var CDN=/(^|\.)moonreef\.app$/.test(location.hostname)?'https://moonreef-app.pages.dev/':''</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moonreef — ad-free Home screen for Android TV &amp; Google TV</title>
@@ -222,7 +223,7 @@ h1,h2{text-wrap:balance}
 <div class="stage" id="tour" data-bg="wall_10" data-depth="12" data-zone="Surface">
   <div class="bigtv" id="bigtv">
     <div class="bezel"><div class="screen"><video id="tourv" muted loop playsinline preload="none" poster="v/home/s/1.jpg" style="background:#04101c url(v/home/s/1.jpg) center/cover" width="1920" height="1080" aria-label="Moonreef Home screen"></video><button class="playtour" id="playtour" type="button">&#9654;&ensp;Watch the tour &middot; 2 min</button></div></div>
-    <script>/* a different Home on every visit: 15 real captures, turtle first */(function(){var n=15,k=0;try{k=+(localStorage.getItem('hero')||0)%n;localStorage.setItem('hero',(k+1)%n)}catch(e){}var m=matchMedia('(max-width:760px)').matches?'v/m/':'v/',v=document.getElementById('tourv');var lo='v/home/s/'+(k+1)+'.jpg',hi=m+'home/'+(k+1)+'.jpg';v.style.backgroundImage='url('+lo+')';v.poster=lo;var im=new Image();im.onload=function(){if(!v.src)v.poster=hi};im.src=hi;document.getElementById('playtour').onclick=function(){v.src=m+'tour.mp4';v.controls=false;v.play();this.remove()}})()</script>
+    <script>/* a different Home on every visit: 15 real captures, turtle first */(function(){var n=15,k=0;try{k=+(localStorage.getItem('hero')||0)%n;localStorage.setItem('hero',(k+1)%n)}catch(e){}var m=CDN+(matchMedia('(max-width:760px)').matches?'v/m/':'v/'),v=document.getElementById('tourv');var lo=CDN+'v/home/s/'+(k+1)+'.jpg',hi=m+'home/'+(k+1)+'.jpg';v.style.backgroundImage='url('+lo+')';v.poster=lo;var im=new Image();im.onload=function(){if(!v.src)v.poster=hi};im.src=hi;document.getElementById('playtour').onclick=function(){v.src=m+'tour.mp4';v.controls=false;v.play();this.remove()}})()</script>
     <div class="cap"><span class="rec">The real app · a different ocean each visit</span><span>Tour of the real app, 1080p60: <b>Home</b> → the dock → your rows → rest on one and it opens into a world → row looks → back Home · under 2 min</span></div>
   </div>
   <div class="wrap"><div class="stats glass reveal">
@@ -452,10 +453,10 @@ const nav=document.getElementById('nav'),bigtv=document.getElementById('bigtv');
 
 /* ---------- sea layers ---------- */
 const sea=document.getElementById('sea'),layers={};
-function layer(id){if(layers[id])return layers[id];const d=document.createElement('div');d.className='l';d.style.backgroundImage=`url(bg/${id}.webp)`;sea.appendChild(d);return layers[id]=d}
+function layer(id){if(layers[id])return layers[id];const d=document.createElement('div');d.className='l';d.style.backgroundImage=`url(${CDN}bg/${id}.webp)`;sea.appendChild(d);return layers[id]=d}
 const zones=[...document.querySelectorAll('[data-bg]')];
 layer('wall_10').classList.add('on');let curBg='wall_10';
-addEventListener('load',()=>setTimeout(()=>WALLS.forEach(w=>{new Image().src='bg/'+w+'.webp'}),1500));
+addEventListener('load',()=>setTimeout(()=>WALLS.forEach(w=>{new Image().src=CDN+'bg/'+w+'.webp'}),1500));
 
 /* ---------- depth gauge + scroll effects ---------- */
 const gauge=document.getElementById('gauge'),gm=document.getElementById('gm'),gz=document.getElementById('gz'),gd=document.getElementById('gd');
@@ -485,7 +486,7 @@ requestAnimationFrame(f)})()})();
 /* ---------- players ---------- */
 const vid=()=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';return v};
 let focusPlayer=null;
-const VM=matchMedia('(max-width:760px)').matches?'v/m/':'v/'; // phones get the 640 px copies (about a quarter of the size)
+const VM=CDN+(matchMedia('(max-width:760px)').matches?'v/m/':'v/'); // phones get the 640 px copies (about a quarter of the size)
 function player(el,list){
   el.innerHTML=`<div><div class="tv"><div class="bezel"><div class="screen"><div class="tag">Real app · 60 fps</div></div></div></div><div class="info"><div><b></b><span></span></div><div class="keys"><button aria-label="Previous">◀</button><button aria-label="Next">▶</button></div></div><p class="hint">Use <kbd>◀</kbd> <kbd>▶</kbd> on your keyboard, like a TV remote.</p></div><div class="picks glass"></div>`;
   const screen=el.querySelector('.screen'),picks=el.querySelector('.picks'),ib=el.querySelector('.info b'),is=el.querySelector('.info span');
@@ -495,7 +496,7 @@ function player(el,list){
   const btns=[...picks.children];
   function go(k,scroll){
     i=(k+list.length)%list.length;const p=list[i];
-    still(i);nxt.poster='v/'+p[0]+'.jpg';nxt.src=VM+p[0]+'.mp4';
+    still(i);nxt.poster=CDN+'v/'+p[0]+'.jpg';nxt.src=VM+p[0]+'.mp4';
     if(live)nxt.play().catch(()=>{});
     nxt.classList.add('on');cur.classList.remove('on');cur.pause();[cur,nxt]=[nxt,cur];
     ib.textContent=p[1];is.textContent=p[2];
@@ -519,7 +520,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isInt
 document.querySelectorAll('video[data-src]').forEach(v=>io.observe(v));
 
 /* ---------- wallpapers strip ---------- */
-document.getElementById('walls').innerHTML=[...WALLS,...WALLS].map(w=>`<img src="bg/${w}.webp" alt="" loading="lazy">`).join('');
+document.getElementById('walls').innerHTML=[...WALLS,...WALLS].map(w=>`<img src="${CDN}bg/${w}.webp" alt="" loading="lazy">`).join('');
 
 /* ---------- reveal + count up ---------- */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');ro.unobserve(e.target);
