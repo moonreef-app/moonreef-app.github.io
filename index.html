@@ -221,8 +221,8 @@ h1,h2{text-wrap:balance}
 
 <div class="stage" id="tour" data-bg="wall_10" data-depth="12" data-zone="Surface">
   <div class="bigtv" id="bigtv">
-    <div class="bezel"><div class="screen"><video id="tourv" muted loop playsinline preload="none" width="1920" height="1080" aria-label="Moonreef Home screen"></video><button class="playtour" id="playtour" type="button">&#9654;&ensp;Watch the tour &middot; 2 min</button></div></div>
-    <script>/* a different Home on every visit: 15 real captures, turtle first */(function(){var n=15,k=+(localStorage.getItem('hero')||0)%n;try{localStorage.setItem('hero',(k+1)%n)}catch(e){}var m=matchMedia('(max-width:760px)').matches?'v/m/':'v/',v=document.getElementById('tourv');v.poster=m+'home/'+(k+1)+'.jpg';document.getElementById('playtour').onclick=function(){v.src=m+'tour.mp4';v.controls=false;v.play();this.remove()}})()</script>
+    <div class="bezel"><div class="screen"><video id="tourv" muted loop playsinline preload="none" poster="v/home/s/1.jpg" style="background:#04101c url(v/home/s/1.jpg) center/cover" width="1920" height="1080" aria-label="Moonreef Home screen"></video><button class="playtour" id="playtour" type="button">&#9654;&ensp;Watch the tour &middot; 2 min</button></div></div>
+    <script>/* a different Home on every visit: 15 real captures, turtle first */(function(){var n=15,k=0;try{k=+(localStorage.getItem('hero')||0)%n;localStorage.setItem('hero',(k+1)%n)}catch(e){}var m=matchMedia('(max-width:760px)').matches?'v/m/':'v/',v=document.getElementById('tourv');var lo='v/home/s/'+(k+1)+'.jpg',hi=m+'home/'+(k+1)+'.jpg';v.style.backgroundImage='url('+lo+')';v.poster=lo;var im=new Image();im.onload=function(){if(!v.src)v.poster=hi};im.src=hi;document.getElementById('playtour').onclick=function(){v.src=m+'tour.mp4';v.controls=false;v.play();this.remove()}})()</script>
     <div class="cap"><span class="rec">The real app · a different ocean each visit</span><span>Tour of the real app, 1080p60: <b>Home</b> → the dock → your rows → rest on one and it opens into a world → row looks → back Home · under 2 min</span></div>
   </div>
   <div class="wrap"><div class="stats glass reveal">
