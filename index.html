@@ -55,6 +55,9 @@ section{padding:140px 0}
 /* ---------- hero ---------- */
 .hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:118px 0 34px;position:relative}
 .hero .badge{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(159,243,255,.35);color:#bff4ff;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:600;background:rgba(2,11,21,.45);backdrop-filter:blur(8px);margin-bottom:28px}
+.hero .badge .n{font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 12px rgba(159,243,255,.8)}
+.hero .badge .bar{position:relative;width:78px;height:4px;border-radius:4px;background:rgba(159,243,255,.15);overflow:hidden}
+.hero .badge .bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:4px;background:linear-gradient(90deg,#5dffb0,#9ff3ff);box-shadow:0 0 8px #9ff3ff;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
 .hero .badge:before{content:"";width:7px;height:7px;border-radius:50%;background:#5dffb0;box-shadow:0 0 10px #5dffb0;animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
 .hero h1{font-size:clamp(44px,6.6vw,100px);line-height:.95;margin:0 auto 20px;max-width:1150px;font-weight:600;text-shadow:0 4px 60px rgba(0,0,0,.45)}
@@ -214,7 +217,7 @@ h1,h2{text-wrap:balance}
 
 <header class="hero" data-bg="wall_10" data-depth="0" data-zone="Surface">
   <div class="wrap">
-    <span class="badge">Free beta · first 1,000 people</span>
+    <span class="badge" id="spots">Free beta · first 1,000 people</span>
     <h1><span class="ln"><span>The Home screen</span></span><span class="ln"><span>your TV <em>should have</em></span></span><span class="ln"><span>come with.</span></span></h1>
     <p class="sub">No ads. No clutter. Just your apps, rows picked from what you already pay for, and rows that open into little worlds when you stop to look.</p>
     <div class="ctas"><a class="btn xl" href="#get">Get Moonreef free — first 1,000 TVs</a><a class="ghost" href="#tour">Watch the tour ↓</a></div>
@@ -534,6 +537,12 @@ onScroll();
 // links like moonreef.app/#get: jump again once the players and fonts have built the page
 if(location.hash.length>1)addEventListener('load',()=>setTimeout(()=>{const t=document.querySelector(location.hash);if(t)t.scrollIntoView({behavior:'instant'})},150));
 // the tour plays as soon as any of it shows
+</script>
+<script>
+fetch('/spots').then(r=>r.json()).then(d=>{if(d.left==null)return;const b=document.getElementById('spots');
+b.innerHTML='Free beta · <span class="n">0</span>&nbsp;of 1,000 free spots left <span class="bar"><i></i></span>';
+const n=b.querySelector('.n'),t0=performance.now(),D=1400;(function f(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);n.textContent=Math.round(d.left*e).toLocaleString('en');if(k<1)requestAnimationFrame(f)})(t0);
+requestAnimationFrame(()=>requestAnimationFrame(()=>b.querySelector('.bar i').style.width=(d.left/d.total*100)+'%'))}).catch(()=>{});
 </script>
 </body>
 </html>
