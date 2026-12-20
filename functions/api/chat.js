@@ -14,6 +14,9 @@ export function parseReply(raw) {
   return out;
 }
 
+// The page shows its Ask button only when this says on
+export const onRequestGet = ({ env }) => Response.json({ on: !!(env.ANTHROPIC_API_KEY && env.CHATS) }, { headers: { 'cache-control': 'no-store' } });
+
 export async function onRequestPost({ request, env, waitUntil }) {
   const origin = request.headers.get('Origin') || '';
   if (!ALLOWED.test(origin) && origin !== env.DEV_ORIGIN) return new Response('Forbidden', { status: 403 });

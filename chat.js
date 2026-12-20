@@ -17,7 +17,8 @@
     contact: [['Email us', 'mailto:hello@moonreef.app'], ['Report a problem', 'https://github.com/moonreef-app/moonreef/issues']]
   };
   var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/chat.css?v=1';
-  css.onload = build; document.head.appendChild(css); // no flash of an unstyled chat
+  css.onload = build; // no flash of an unstyled chat
+  fetch('/api/chat').then(function (r) { return r.json(); }).then(function (d) { if (d.on) document.head.appendChild(css); }).catch(function () {});
 
   function build() {
     var w = document.createElement('div');
