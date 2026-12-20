@@ -5,7 +5,8 @@ import { onRequestGet as spots } from '../spots.js';
 // Split the model's text into the visible reply and the buttons under it
 export function parseReply(raw) {
   const out = { reply: '', links: [], ask: [] };
-  out.reply = raw.replace(/\[\[\s*(\w+)\s*(?::([^\]]*))?\]\]/g, (_, k, v = '') => {
+  // A contact tag in the middle of a sentence becomes the address, so the sentence still reads right
+  out.reply = raw.replace(/(\S[ \t]+)\[\[contact\]\](?=[ \t]+[a-z])/g, '$1hello@moonreef.app').replace(/\[\[\s*(\w+)\s*(?::([^\]]*))?\]\]/g, (_, k, v = '') => {
     k = k.toLowerCase();
     if (['get', 'install', 'home', 'contact'].includes(k)) { if (!out.links.includes(k)) out.links.push(k); }
     else if (k === 'ask') out.ask = [...new Set(v.split('|').map(x => x.trim()))].filter(x => x && x.length <= 80).slice(0, 2);
