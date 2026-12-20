@@ -1,0 +1,9 @@
+# Cloudflare Pages settings. Secrets (ANTHROPIC_API_KEY, CHATS_PASSWORD) are set with wrangler, not here.
+name = "moonreef-app"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-16"
+
+[[d1_databases]]
+binding = "CHATS"
+database_name = "moonreef-chats"
+database_id = "eb2c096f-2392-4851-982a-424f65e7c91c"

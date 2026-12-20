@@ -23,7 +23,7 @@
 <main class="doc">
 <span class="eyebrow">Privacy</span>
 <h1>Nothing about you leaves for us.</h1>
-<p>Moonreef has no accounts, no ads, no analytics and no tracking. There is no Moonreef server: your TV talks directly to the services below.</p>
+<p>The Moonreef app has no accounts, no ads, no analytics and no tracking. There is no Moonreef server: your TV talks directly to the services below. This website and its chat are <a href="#chat">described further down</a>.</p>
 
 <h2>What stays on your TV</h2>
 <ul>
@@ -50,11 +50,22 @@
 <p>When you press <b>Add movies and shows</b>, the TV opens a small page on your home Wi-Fi only while that screen is open. Your phone sends the keys straight to the TV. Nothing passes through the internet. Only do this on your own Wi-Fi.</p>
 
 <h2>This website</h2>
-<p>moonreef.app is hosted on GitHub Pages. It uses no cookies, no analytics and no trackers. GitHub may log visitors' IP addresses for security.</p>
+<p>moonreef.app is hosted on Cloudflare. It sets no advertising or tracking cookies. Cloudflare counts page visits for us without cookies, and may log visitors' IP addresses for security.</p>
+
+<h2 id="chat">The chat on this website</h2>
+<p>The chat is optional, and it isn't part of the Moonreef app. An AI answers it. If you use it:</p>
+<ul>
+<li>Your messages go through Cloudflare to Anthropic, which runs the AI (Claude), to write the answer. Anthropic handles them under its own privacy policy.</li>
+<li>We keep the text, the time and the page you were on for 30 days after your last message, so we can see what people get stuck on. Then it's deleted.</li>
+<li>We don't save your name or IP address with it. Email addresses, phone numbers and keys are taken out before saving where we can spot them, but please don't type any.</li>
+<li>To stop misuse, we count messages per visitor each day using a scrambled code made from the IP address. It isn't linked to your chat, and is deleted within about two days.</li>
+<li>Your browser remembers the chat until you close the tab.</li>
+</ul>
 
 <h2>Contact</h2>
 <p>Questions: <a href="mailto:hello@moonreef.app">hello@moonreef.app</a> or <a href="https://github.com/moonreef-app/moonreef/issues">open an issue</a>.</p>
 </main>
 <footer><div class="wrap"><p><a href="/">Home</a><a href="/install">Install guide</a><a href="https://github.com/moonreef-app/moonreef">GitHub</a></p></div></footer>
+<script src="/chat.js?v=1" defer></script>
 </body>
 </html>

@@ -1,8 +1,10 @@
+import { purge } from "./_chatlib.js";
 // GET /spots -> {"left":999,"claimed":1,"total":1000}, read from the public Gumroad page, cached 10 min.
-export async function onRequestGet({ request }) {
+export async function onRequestGet({ request, env, waitUntil }) {
   const cache = caches.default, key = new Request(new URL("/spots", request.url).toString());
   let hit = await cache.match(key);
   if (hit) return hit;
+  if (env?.CHATS) waitUntil(env.CHATS.batch(purge(env.CHATS)).catch(() => {})); // keeps the 30-day promise when nobody is chatting
   let body = { left: null, claimed: null, total: 1000 };
   try {
     const r = await fetch("https://moonreef.gumroad.com/l/moonreef", { headers: { "User-Agent": "Mozilla/5.0" } });
