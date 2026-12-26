@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to sideload apps on Android TV and Google TV with Downloader</title>
+<meta name="description" content="Install an APK on Android TV or Google TV with the free Downloader app: allow unknown apps, open the link, install. Plus common errors and Google's new developer verification rules.">
+<meta name="theme-color" content="#030d18">
+<link rel="icon" href="/icon.png">
+<link rel="canonical" href="https://moonreef.app/guides/sideload-apps-android-tv/">
+<link rel="stylesheet" href="/s.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Moonreef">
+<meta property="og:title" content="How to sideload apps on Android TV and Google TV with Downloader">
+<meta property="og:description" content="Install an APK on Android TV or Google TV with the free Downloader app: allow unknown apps, open the link, install. Plus common errors and Google's new developer verification rules.">
+<meta property="og:url" content="https://moonreef.app/guides/sideload-apps-android-tv/">
+<meta property="og:image" content="https://moonreef.app/og2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/plain" href="/llms.txt">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to sideload apps on Android TV and Google TV with Downloader","description":"Install an APK on Android TV or Google TV with the free Downloader app: allow unknown apps, open the link, install. Plus common errors and Google's new developer verification rules.","url":"https://moonreef.app/guides/sideload-apps-android-tv/","image":"https://moonreef.app/og2.jpg","datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Organization","name":"Moonreef","url":"https://moonreef.app/"},"publisher":{"@type":"Organization","name":"Moonreef","logo":{"@type":"ImageObject","url":"https://moonreef.app/icon.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Moonreef","item":"https://moonreef.app/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://moonreef.app/guides/"},{"@type":"ListItem","position":3,"name":"How to sideload apps on Android TV and Google TV with Downloader","item":"https://moonreef.app/guides/sideload-apps-android-tv/"}]}]}</script>
+</head>
+<body>
+<nav class="solid"><div class="wrap"><a class="logo" href="/"><img src="/icon.png" alt="" width="30" height="30">Moonreef</a><div class="links"><a href="/guides/">Guides</a><a href="/install">Install</a><a class="btn sm" href="/#get">Get it free</a></div></div></nav>
+<main class="doc">
+<span class="eyebrow">Guide · Updated December 2026</span>
+<h1>How to sideload apps on Android TV and Google TV with Downloader</h1>
+<p>Sideloading means installing an app from a file (an APK) instead of the Play Store. You don't need a computer: the free Downloader app does it on the TV in about five minutes.</p>
+
+<h2 id="quick">The short answer</h2>
+<ol>
+<li>Install <b>Downloader by AFTVnews</b> from the Play Store on the TV.</li>
+<li>Allow Downloader to install unknown apps in the TV's settings.</li>
+<li>Type the app's address in Downloader, press <b>Go</b>, then <b>Install</b>.</li>
+</ol>
+
+<h2 id="steps">Step by step</h2>
+<h3>1. Get Downloader</h3>
+<p>Open the Play Store on the TV, search for <b>Downloader</b> and install the one by AFTVnews. Open it once, so the TV lists it in the next step.</p>
+<h3>2. Allow it to install apps</h3>
+<p>Go to <b>Settings › Apps › Security &amp; restrictions › Unknown sources</b> and turn on <b>Downloader</b>. On some TVs, Security &amp; restrictions is under <b>Privacy</b> or <b>Device Preferences</b>. This permission is only for Downloader, not for every app.</p>
+<h3>3. Download the app</h3>
+<p>In Downloader, type the address from the app maker's own website and press <b>Go</b>. Some makers give a short number code instead, which goes in the same box. For example, <b>moonreef.app/tv</b> downloads <a href="/">Moonreef</a>, our ad-free Home screen.</p>
+<h3>4. Install it</h3>
+<p>When the download ends, press <b>Install</b>, then <b>Open</b>. Back in Downloader, press <b>Delete</b> to remove the file and free the space. The app stays.</p>
+<h3>5. Close the door again</h3>
+<p>If you don't plan to install more, turn Downloader's permission off in the same settings page.</p>
+
+<h2 id="safe">Is it safe?</h2>
+<p>Sideloading is a normal part of Android, but nobody has checked the file for you. So:</p>
+<ul>
+<li>Download only from the app maker's own site or its GitHub page.</li>
+<li>Avoid "modded" or "premium unlocked" copies of paid apps.</li>
+<li>Leave Google Play Protect on.</li>
+<li>Be wary of an app that asks for permissions it has no use for.</li>
+</ul>
+
+<h2 id="rules">Is Google stopping sideloading?</h2>
+<p>No, but it's adding a step. Google is starting to require developers to verify who they are:</p>
+<ul>
+<li>The first phase began on <b>30 September 2026</b> and covers only certain app stores. Google says apps that people sideload directly <b>aren't affected yet</b>.</li>
+<li>A wider, global rollout is planned for <b>2027</b>.</li>
+<li>After that, you should still be able to install apps from unverified developers by turning on an "advanced flow" once. Installing with adb from a computer won't need verification.</li>
+</ul>
+<p>That's how it stood on 22 December 2026. Google keeps the current rules on its <a href="https://developer.android.com/developer-verification">developer verification page</a>.</p>
+
+<h2 id="other">Without Downloader</h2>
+<ul>
+<li><b>USB stick:</b> copy the APK to a stick, plug it into the TV and open it with a file manager such as X-plore. Allow the file manager to install apps, as in step 2.</li>
+<li><b>adb:</b> with debugging on, run <code>adb connect</code> with the TV's address, then <code>adb install app.apk</code>. The <a href="/guides/change-home-screen-google-tv">Home screen guide</a> shows how to connect.</li>
+</ul>
+
+<h2 id="fix">If something goes wrong</h2>
+<table>
+<tr><th>What you see</th><th>What to do</th></tr>
+<tr><td>"Not allowed to install unknown apps"</td><td>Turn on Downloader in Unknown sources, as in step 2.</td></tr>
+<tr><td>Downloader isn't in that list</td><td>Open Downloader once and look again. If it's still missing, restart the TV.</td></tr>
+<tr><td>"There was a problem parsing the package"</td><td>Usually an incomplete download, or an app made for a newer Android version. Download it again and check what the app needs.</td></tr>
+<tr><td>"App not installed"</td><td>Free some space. If you're updating, the new file may be signed differently from the app you have, so check where it came from.</td></tr>
+<tr><td>A Play Protect warning</td><td>Common for apps from outside the store. Continue only if you trust where the file came from.</td></tr>
+<tr><td>The app is missing from Home</td><td>Look in <b>Settings › Apps › See all apps</b>. Apps made for phones often don't appear on a TV's Home screen.</td></tr>
+</table>
+
+<h2 id="faq">Questions</h2>
+<h3>Do sideloaded apps update by themselves?</h3>
+<p>Usually not. Some tell you about a new version. Otherwise, install the new file over the old one. Don't uninstall first, or you'll lose the app's settings.</p>
+<h3>Does it work on Fire TV?</h3>
+<p>On Fire TV models that run Fire OS, yes. The permission is under <b>Settings › My Fire TV › Developer options › Install unknown apps</b>. Newer models with Vega OS can't run Android apps.</p>
+<h3>What should I install first?</h3>
+<p>If the ads on Home are what bother you, start with a launcher. Here are <a href="/guides/best-android-tv-launchers">six Android TV launchers compared</a>, or go straight to the <a href="/install">Moonreef install guide</a>.</p>
+</main>
+<footer><div class="wrap"><p><a href="/">Home</a><a href="/guides/">Guides</a><a href="/install">Install guide</a><a href="/privacy">Privacy</a><a href="https://github.com/moonreef-app/moonreef">GitHub</a></p></div></footer>
+<script src="/chat.js?v=1" defer></script>
+</body>
+</html>

@@ -98,4 +98,7 @@ Use at most two of the first four.`;
 export const PAGES = {
   install: 'the install guide', tv: 'the TV download page', privacy: 'the privacy page', guides: 'the list of guides',
   'guides/change-home-screen-google-tv': 'the guide to changing the Home screen on Google TV', 'guides/remove-ads-google-tv': 'the guide to removing ads from the Google TV Home screen',
+  'guides/best-android-tv-launchers': 'the guide comparing Android TV launchers',
+  'guides/sideload-apps-android-tv': 'the guide to sideloading apps on Android TV with Downloader',
+  'guides/stop-autoplay-trailers': 'the guide to stopping autoplay trailers and previews',
 };
